@@ -78,7 +78,7 @@ Copy rule: use a plain hyphen (`-`), never em or en dashes.
 
 ## Analytics and privacy
 
-- PostHog runs cookieless by default (`cookieless_mode: "on_reject"`, opted out by default). Accepting the cookie banner switches it to cookies. It's proxied through `/ingest` on our own domain. Events: `contact_submitted`, `apartment_viewed`, `gallery_opened`, `locale_switched`, `book_now_clicked`.
+- PostHog runs cookieless by default (`cookieless_mode: "on_reject"`, opted out by default). Accepting the cookie banner switches it to cookies. It's proxied through `/vz-relay` on our own domain (`next.config.ts`), so ad blockers that block posthog.com don't drop events. The path name is deliberately generic, since blocklists also catch common ones like `/ingest`. Renaming it means updating `api_host` in `src/instrumentation-client.ts`, the `src/proxy.ts` matcher and `src/app/robots.ts`. Events: `contact_submitted`, `apartment_viewed`, `gallery_opened`, `locale_switched`, `book_now_clicked`.
 - The Google map only loads after cookie consent. Until then a placeholder shows. Consent logic is in `src/lib/consent.ts`; visitors can change their choice via "Cookie settings" in the footer.
 - The contact form is rate-limited in memory (per IP and per address) and protected by Turnstile.
 

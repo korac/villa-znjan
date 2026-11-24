@@ -12,7 +12,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
       // Analytics proxy and the pre-launch password page aren't content.
-      disallow: ["/ingest/", "/unlock", "/hr/unlock", "/de/unlock"],
+      disallow: ["/vz-relay/", "/unlock", "/hr/unlock", "/de/unlock"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

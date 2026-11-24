@@ -12,7 +12,7 @@ import posthog from "posthog-js";
  *   posthog.opt_in_capturing(), and PostHog switches to normal cookies.
  *   Cookieless mode also has to be switched on in the PostHog project
  *   settings, or PostHog drops every cookieless event.
- * - Traffic goes through our own domain (/ingest, see next.config.ts) so ad
+ * - Traffic goes through our own domain (/vz-relay, see next.config.ts) so ad
  *   blockers that block posthog.com don't silently drop it.
  * - No session recording and no person profiles: aggregate analytics only.
  *
@@ -22,7 +22,7 @@ const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 
 if (key) {
   posthog.init(key, {
-    api_host: "/ingest",
+    api_host: "/vz-relay",
     ui_host: "https://eu.posthog.com",
     // Pinned so an SDK upgrade can't change behaviour silently. Includes
     // capture_pageview: "history_change", which counts client-side

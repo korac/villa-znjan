@@ -49,8 +49,8 @@ export default async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  // Match all pathnames except API routes, the PostHog proxy (/ingest),
-  // Next internals, and files with an extension. Without the /ingest
+  // Match all pathnames except API routes, the PostHog proxy (/vz-relay),
+  // Next internals, and files with an extension. Without the /vz-relay
   // exclusion the password gate and locale routing would swallow analytics.
-  matcher: ["/((?!api|ingest|_next|_vercel|.*\\..*).*)"],
+  matcher: ["/((?!api|vz-relay|_next|_vercel|.*\\..*).*)"],
 };
