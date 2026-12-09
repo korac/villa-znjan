@@ -13,7 +13,7 @@ import type { Locale } from "@/i18n/routing";
  * PostHog EU with client IP discarded; hosting on Vercel.
  */
 
-export const PRIVACY_UPDATED = "2026-11-19";
+export const PRIVACY_UPDATED = "2026-12-09";
 
 export type PrivacyBlock =
   | { type: "p"; text: string }
